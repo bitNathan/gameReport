@@ -70,7 +70,7 @@ SALES_RATINGS_UPDATES = [
     # "https://itch.io/games/top-rated?format=json",
     # "https://itch.io/games/top-rated?format=json&page=2",
     "https://itch.io/feed/featured.xml",
-    "https://itch.io/devlogs.xml",
+    # "https://itch.io/devlogs.xml",
 ]
 
 # ── DAILY: result counts (HTML; grep "[0-9,]+ results") ──
