@@ -2,12 +2,13 @@ import os
 import tomllib
 import time
 import json
+from datetime import datetime, timezone
 
 import requests
 from dotenv import load_dotenv
 
 from .itch_endpoints import ENDPOINTS
-from .parse_xml import parse_xml_to_dict
+from .parse_xml import parse_xml_to_gameRecord
 
 REQUEST_TIME_SLEEP = 1
 
@@ -34,12 +35,13 @@ def main():
 
             with open(config["OUTPUT_FILE"], "a", encoding="utf-8") as file:
                 # TODO dedup content? here or in parser?
-                record = {
-                    "timestamp": time.time(),
-                    "url": e,
-                    "data": parse_xml_to_dict(r.text),
-                }
-                file.write(json.dumps(record, ensure_ascii=False) + "\n")
+                file.write(json.dumps(
+                    parse_xml_to_gameRecord(
+                        r.content, datetime.now(timezone.utc).isoformat()
+                    ),
+                    ensure_ascii=False
+                    ) + "\n"
+                )
 
             print(f"request {i} of {len(ENDPOINTS)}", end='\r')
 
