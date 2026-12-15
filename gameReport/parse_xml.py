@@ -86,7 +86,7 @@ def _item_to_record(
 
 
 def _stable_id(slug: str) -> int:
-    """63 bit hash of the slug, so it fits a signed SQLite INTEGER"""
+    """63 bit hash of slug"""
     digest = hashlib.sha256(slug.encode("utf-8")).digest()
     return int.from_bytes(digest[:8], "big") >> 1
 
