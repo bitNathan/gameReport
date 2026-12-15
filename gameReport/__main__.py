@@ -43,6 +43,7 @@ def main():
                     ) + "\n"
                 )
 
+            # TODO cron job collects and logs all raw output, reformat to logging and collecting actual information
             print(f"request {i} of {len(ENDPOINTS)}", end='\r')
 
         except Exception as err:
