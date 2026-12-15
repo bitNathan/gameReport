@@ -1,0 +1,32 @@
+[
+  {
+    "file": "feeds/games.xml",
+    "url": "https://itch.io/games.xml",
+    "timestamp_retrieved": "2026-12-09T09:50:02.066898+00:00"
+  },
+  {
+    "file": "feeds/games_page2.xml",
+    "url": "https://itch.io/games.xml?page=2",
+    "timestamp_retrieved": "2026-12-09T09:50:03.248036+00:00"
+  },
+  {
+    "file": "feeds/games_platform_android_page2.xml",
+    "url": "https://itch.io/games/platform-android.xml?page=2",
+    "timestamp_retrieved": "2026-12-09T09:50:06.741667+00:00"
+  },
+  {
+    "file": "feeds/games_platform_ios.xml",
+    "url": "https://itch.io/games/platform-ios.xml",
+    "timestamp_retrieved": "2026-12-09T09:50:09.044020+00:00"
+  },
+  {
+    "file": "feeds/games_top_sellers_platform_android.xml",
+    "url": "https://itch.io/games/top-sellers/platform-android.xml",
+    "timestamp_retrieved": "2026-12-09T09:51:05.035739+00:00"
+  },
+  {
+    "file": "feeds/games_top_sellers_made_with_gamemaker.xml",
+    "url": "https://itch.io/games/top-sellers/made-with-gamemaker.xml",
+    "timestamp_retrieved": "2026-12-09T09:51:12.776698+00:00"
+  }
+]

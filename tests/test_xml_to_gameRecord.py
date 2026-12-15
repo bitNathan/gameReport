@@ -1,17 +1,32 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from gameReport.parse_xml import parse_xml_to_gameRecord
 
 FIXTURES = Path(__file__).parent / "fixtures"
-DATA_SOURCE = FIXTURES / "raw_xml.xml"
+# real itch feeds trimmed to a few items each, with their real fetch times
+FEEDS = json.loads((FIXTURES / "feeds.json").read_text(encoding="utf-8"))
+# one line per feed, in FEEDS order, as gameReport.__main__ writes data.jsonl
 JSONL_SOURCE = FIXTURES / "parsed_xml.jsonl"
-TIMESTAMP = "2026-12-13T00:00:00+00:00"
 
 
-def test_sample_feed_matches_fixture():
-    xml = DATA_SOURCE.read_bytes()
+def _expected_lines():
     lines = JSONL_SOURCE.read_text(encoding="utf-8").splitlines()
-    expected = [json.loads(line) for line in lines]
+    return [json.loads(line) for line in lines]
 
-    assert parse_xml_to_gameRecord(xml, TIMESTAMP) == expected
+
+def test_one_jsonl_line_per_feed():
+    assert len(_expected_lines()) == len(FEEDS)
+
+
+@pytest.mark.parametrize(
+    "index, feed", list(enumerate(FEEDS)), ids=[feed["file"] for feed in FEEDS]
+)
+def test_feed_matches_fixture(index, feed):
+    xml = (FIXTURES / feed["file"]).read_bytes()
+
+    records = parse_xml_to_gameRecord(xml, feed["timestamp_retrieved"])
+
+    assert records == _expected_lines()[index]

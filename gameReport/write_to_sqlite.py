@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS game_records (
 ) STRICT
 """
 
-# TODO malformed (old) gameRecords siltnetly dropped
+# TODO items with null id or timestamp are dropped silently
 INSERT_GAME_RECORD = """
 INSERT OR IGNORE INTO game_records (
     timestamp_retrieved, id, slug, rank, link, developer, name,
@@ -41,12 +41,18 @@ INSERT OR IGNORE INTO game_records (
 
 
 def _rows(path):
-    """Yields each GameRecord in a JSONL file of GameRecord lists"""
+    """Yields each GameRecord in a JSONL file of GameRecord lists
+
+    Skips old format lines, which hold one {timestamp, url, data} object
+    """
     with open(path, encoding="utf-8") as f:
         for line in f:
             if not line.strip():
                 continue
-            for record in json.loads(line):
+            records = json.loads(line)
+            if not isinstance(records, list):
+                continue
+            for record in records:
                 yield {
                     **record,
                     "tags": json.dumps(record["tags"], ensure_ascii=False),
