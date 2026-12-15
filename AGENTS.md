@@ -6,9 +6,9 @@ Collects itch.io game feeds for market and niche reporting.
 - `gameReport/__main__.py`: fetches each endpoint and appends JSONL
 - `gameReport/itch_endpoints.py`: URL lists; `ENDPOINTS` is what runs
 - `gameReport/parse_xml.py`: XML to dict
-- `config.toml`: defines config and output path
+- `config.toml`: defines config and output folder (`OUTPUT_DIR`)
 - `scripts/schedule.py`: installs the local cron job, settings in `scripts/cron.toml`
-- `scripts/read_golden_db.py`: prints a SQLite file read-only, default `tests/fixtures/parsed_xml.db`
+- `scripts/read_db.py`: prints a SQLite file read-only, default `tests/fixtures/parsed_xml.db`
 - `docs/DESIGN.md`: proposed design and open decisions, not current behavior
 - `tests/` contains all tests
 - `tests/fixtures` fixtures and sample data for tests

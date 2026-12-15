@@ -2,8 +2,8 @@
 
 Opens the file read-only, so it is safe to point at the golden test fixture.
 
-    python scripts/read_golden_db.py                      # golden test fixture
-    python scripts/read_golden_db.py data/data.db --limit 5
+    python scripts/read_db.py                      # golden test fixture
+    python scripts/read_db.py data/data.db --limit 5
 """
 import argparse
 import sqlite3
@@ -37,7 +37,8 @@ def main():
         count = con.execute(f'SELECT count(*) FROM "{table}"').fetchone()[0]
         print(f"== {table}: {count} rows")
         query = f'SELECT * FROM "{table}" LIMIT ?'
-        for i, row in enumerate(con.execute(query, (args.limit or -1,)), 1):
+        for i, row in enumerate(con.execute(query, (
+                args.limit if args.limit is not None else -1,)), 1):
             print(f"-- row {i}")
             width = max(len(key) for key in row.keys())
             for key in row.keys():

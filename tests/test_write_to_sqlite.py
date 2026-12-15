@@ -7,7 +7,7 @@ from gameReport.write_to_sqlite import write_to_sqlite
 FIXTURES = Path(__file__).parent / "fixtures"
 # data.jsonl format: one list of GameRecords per feed
 SOURCE_RECORDS = FIXTURES / "parsed_xml.jsonl"
-# made from SOURCE_RECORDS by write_to_sqlite; see scripts/read_golden_db.py
+# made from SOURCE_RECORDS by write_to_sqlite; see scripts/read_db.py
 GOLDEN_DB = FIXTURES / "parsed_xml.db"
 
 
