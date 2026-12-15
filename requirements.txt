@@ -1,10 +1,17 @@
 certifi==2026.11.20
 charset-normalizer==3.5.3
+coverage==7.18.0
 flake8==7.5.0
 idna==3.21
+iniconfig==2.3.1
 mccabe==0.7.0
+packaging==26.4
+pluggy==1.7.0
 pycodestyle==2.15.0
 pyflakes==4.1.0
+Pygments==2.21.0
+pytest==9.2.0
+pytest-cov==7.1.0
 python-dotenv==1.2.4
 requests==2.34.2
 urllib3==2.8.0

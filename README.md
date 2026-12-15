@@ -17,7 +17,7 @@ mkdir -p data
 python -m gameReport
 ```
 
-Output is appended to `data/data.jsonl` (set in `config.toml`), one record per feed: `{"timestamp", "url", "data"}`. Set `GAME_REPORT_CONFIG` to use another config file.
+Output is appended to `data/data.jsonl` and imported into `data/data.db` (folder set by `OUTPUT_DIR` in `config.toml`), one record per feed with GameReport type. Set `GAME_REPORT_CONFIG` to use another config file.
 
 ## Schedule locally (Linux / WSL)
 
