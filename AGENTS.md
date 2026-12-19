@@ -8,7 +8,9 @@ Collects itch.io game feeds for market and niche reporting.
 - `grpt/parse_xml.py`: XML to a list of `GameRecord`
 - `grpt/GameRecord.py`: `GameRecord` type, one per game in a feed
 - `grpt/write_to_sqlite.py`: JSONL to the `game_records` table, skipping rows already stored
+- `grpt/ntfy.py`: sends run status and errors to an ntfy.sh topic
 - `config.toml`: defines config and output folder (`OUTPUT_DIR`)
+- `.env` (gitignored): `NTFY_NAME`, the ntfy.sh topic; required to run, keep it out of commits
 - `scripts/schedule.py`: installs the local cron job, settings in `scripts/cron.toml`
 - `scripts/read_db.py`: prints a SQLite file read-only, default `tests/fixtures/parsed_xml.db`
 - `docs/DESIGN.md`: proposed design and open decisions, not current behavior
@@ -18,7 +20,8 @@ Collects itch.io game feeds for market and niche reporting.
 ## Commands
 - Run: `python -m grpt` (from the repo root; makes live requests and appends data)
 - Lint: `flake8`
-- Test: `pytest`
+- Test: `pytest` (skips `e2e` tests)
+- E2E tests: `pytest -m e2e` (live requests, sends an ntfy notification; needs `NTFY_NAME` in `.env`)
 
 ## Rules
 - Required for every change: `flake8` must pass with no errors

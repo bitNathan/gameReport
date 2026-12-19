@@ -5,17 +5,23 @@ Generate a report on indie game trends, market state, and niches.
 
 ## Status
 
-- __Working:__ fetches itch.io XML feeds and appends them to JSONL on a cron schedule
-- __Planned:__ aggregate stats, dashboard, `.db` release, Claude skills, Steam and news sources, and parsing of HTML / JSON endpoints
+- __Working:__ fetches itch.io XML feeds, appends to JSONL, and creates .db for aggregation on a cron schedule
+- __Planned:__ aggregate stats, dashboard, Claude skills, Steam and news sources, and parsing of HTML / JSON endpoints
 
 ## Quick start
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-mkdir -p data
 python -m grpt
 ```
+
+Setup ntfy feed
+```bash
+echo 'NTFY_NAME=your-private-topic' > .env
+```
+
+Each run sends start and error notifications to the [ntfy.sh](https://ntfy.sh) topic `NTFY_NAME` from `.env`; subscribe to it in the ntfy app to get them. Anyone who knows the topic name can read it, so pick a hard-to-guess name. `.env` is gitignored.
 
 Output is appended to `data/data.jsonl` and imported into `data/data.db` (folder set by `OUTPUT_DIR` in `config.toml`), one line per feed holding a list of `GameRecord`. Set `GAME_REPORT_CONFIG` to use another config file.
 

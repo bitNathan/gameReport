@@ -1,4 +1,7 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "--cov=grpt --cov-report=term-missing"
+addopts = "--cov=grpt --cov-report=term-missing --strict-markers -m 'not e2e'"
+markers = [
+    "e2e: end-to-end tests that make live network requests (run with: pytest -m e2e)",
+]
