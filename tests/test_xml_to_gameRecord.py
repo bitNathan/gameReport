@@ -3,12 +3,12 @@ from pathlib import Path
 
 import pytest
 
-from gameReport.parse_xml import parse_xml_to_gameRecord
+from grpt.parse_xml import parse_xml_to_gameRecord
 
 FIXTURES = Path(__file__).parent / "fixtures"
 # real itch feeds trimmed to a few items each, with their real fetch times
 FEEDS = json.loads((FIXTURES / "feeds.json").read_text(encoding="utf-8"))
-# one line per feed, in FEEDS order, as gameReport.__main__ writes data.jsonl
+# one line per feed, in FEEDS order, as grpt.__main__ writes data.jsonl
 JSONL_SOURCE = FIXTURES / "parsed_xml.jsonl"
 
 

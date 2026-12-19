@@ -2,6 +2,7 @@ import os
 import tomllib
 import time
 import json
+import traceback
 from datetime import datetime, timezone
 
 import requests
@@ -15,6 +16,7 @@ REQUEST_TIME_SLEEP = 1
 
 # TODO check robots.txt
 # TODO use robots.txt sitemap xml?
+# TODO logs instead of prints (though cron runs do log print statements)
 
 
 def main():
@@ -30,8 +32,11 @@ def main():
     db_path = os.path.join(config["OUTPUT_DIR"], "data.db")
     os.makedirs(config["OUTPUT_DIR"], exist_ok=True)
 
-    print("sending requests...")  # TODO use log option instead of print
-    for i, e in enumerate(ENDPOINTS):
+    print(
+        f"grpt started at {datetime.now(timezone.utc).isoformat()}",
+        flush=True
+    )
+    for i, e in enumerate(ENDPOINTS, start=1):
         try:
             r = requests.get(e, timeout=10)
             r.raise_for_status()
@@ -46,16 +51,17 @@ def main():
                     ) + "\n"
                 )
 
-            # TODO cron job collects and logs all raw output
-            # reformat to logging and collecting actual information
-            print(f"request {i} of {len(ENDPOINTS)}", end='\r')
-
         except Exception as err:
-            print(f"{e}: {err!r}")  # TODO log raised error
+            print(
+                f"Error on request {i} of {len(ENDPOINTS)}\n  {e}: {err!r}",
+                flush=True
+            )
         finally:
             time.sleep(REQUEST_TIME_SLEEP)
-    print("Saving to db...")
-    write_to_sqlite(jsonl_path, db_path)
+    try:
+        write_to_sqlite(jsonl_path, db_path)
+    except Exception:
+        traceback.print_exc()
 
 
 if __name__ == "__main__":

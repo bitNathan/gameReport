@@ -2,7 +2,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from gameReport.write_to_sqlite import write_to_sqlite
+from grpt.write_to_sqlite import write_to_sqlite
 
 FIXTURES = Path(__file__).parent / "fixtures"
 # data.jsonl format: one list of GameRecords per feed

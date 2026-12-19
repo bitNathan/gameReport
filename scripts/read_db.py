@@ -1,4 +1,4 @@
-"""Print the contents of a gameReport SQLite file, one row at a time.
+"""Print the contents of a grpt SQLite file, one row at a time.
 
 Opens the file read-only, so it is safe to point at the golden test fixture.
 

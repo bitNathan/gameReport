@@ -1,4 +1,4 @@
-"""Add or remove the local cron job for gameReport (Linux / WSL only).
+"""Add or remove the local cron job for grpt (Linux / WSL only).
 
 Run with the Python that has the requirements installed, since the cron job
 uses that same interpreter.
@@ -15,7 +15,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 CONFIG = REPO / "scripts" / "cron.toml"
 # Ends our crontab line, so we only ever replace or remove our own job
-MARKER = f"# gameReport:{REPO}"
+MARKER = f"# grpt:{REPO}"
+# Jobs installed before the package rename; replaced or removed like our own
+LEGACY_MARKERS = (f"# gameReport:{REPO}",)
 
 
 def build_line(schedule: str, log_file: Path) -> str:
@@ -23,7 +25,7 @@ def build_line(schedule: str, log_file: Path) -> str:
         sys.exit(f"SCHEDULE needs five cron fields, got: {schedule!r}")
     command = (
         f"cd {shlex.quote(str(REPO))} && "
-        f"{shlex.quote(sys.executable)} -m gameReport "
+        f"{shlex.quote(sys.executable)} -m grpt "
         f">> {shlex.quote(str(log_file))} 2>&1"
     )
     # cron reads a bare % as a newline
@@ -87,7 +89,10 @@ def main():
         sys.exit("crontab not found; install cron first")
 
     current = read_crontab()
-    others = [row for row in current if not row.endswith(MARKER)]
+    others = [
+        row for row in current
+        if not row.endswith((MARKER, *LEGACY_MARKERS))
+    ]
 
     if args.remove:
         if others == current:

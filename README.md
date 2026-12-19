@@ -14,10 +14,10 @@ Generate a report on indie game trends, market state, and niches.
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 mkdir -p data
-python -m gameReport
+python -m grpt
 ```
 
-Output is appended to `data/data.jsonl` and imported into `data/data.db` (folder set by `OUTPUT_DIR` in `config.toml`), one record per feed with GameReport type. Set `GAME_REPORT_CONFIG` to use another config file.
+Output is appended to `data/data.jsonl` and imported into `data/data.db` (folder set by `OUTPUT_DIR` in `config.toml`), one line per feed holding a list of `GameRecord`. Set `GAME_REPORT_CONFIG` to use another config file.
 
 ## Schedule locally (Linux / WSL)
 

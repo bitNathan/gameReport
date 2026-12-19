@@ -7,7 +7,7 @@ from email.utils import parsedate_to_datetime
 from typing import Optional
 from urllib.parse import urlparse
 
-from gameReport.GameRecord import GameRecord
+from grpt.GameRecord import GameRecord
 
 # a "[...]" component of a title, with the space before it
 BRACKETS = re.compile(r"\s*\[([^\]]*)\]")
