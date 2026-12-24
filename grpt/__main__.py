@@ -8,6 +8,7 @@ from datetime import datetime
 import requests
 from dotenv import load_dotenv
 
+from .fetch import FetchError, fetch, log_line
 from .itch_endpoints import ENDPOINTS
 from .parse_xml import parse_xml_to_gameRecord
 from .write_to_sqlite import write_to_sqlite
@@ -17,7 +18,6 @@ REQUEST_TIME_SLEEP = 1
 
 # TODO check robots.txt
 # TODO use robots.txt sitemap xml?
-# TODO logs instead of prints (though cron runs do log print statements)
 
 
 def main():
@@ -38,10 +38,15 @@ def main():
         raise RuntimeError("NTFY_NAME is not set; add it to .env")
 
     ntfy(ntfy_name, f"grpt started at {datetime.now().isoformat()}")
+    session = requests.Session()
+    total = len(ENDPOINTS)
+    retried, failed = [], []
     for i, e in enumerate(ENDPOINTS, start=1):
+        label = f"{i}/{total}"
         try:
-            r = requests.get(e, timeout=10)
-            r.raise_for_status()
+            r, attempts = fetch(e, session=session, label=label)
+            if attempts > 1:
+                retried.append(e)
 
             with open(jsonl_path, "a", encoding="utf-8") as file:
                 # TODO dedup content? here or in parser?
@@ -53,15 +58,45 @@ def main():
                     ) + "\n"
                 )
 
-        except Exception as err:
+        except FetchError as err:
+            failed.append(e)
             ntfy(
                 ntfy_name,
-                f"Error on request {i} of {len(ENDPOINTS)}\n  {e}: {err!r}",
+                f"Request {label} failed: {err.reason}, "
+                f"{err.attempts} attempt(s)\n  {e}",
+                tags=["warning"],
+                priority="default"
+            )
+        except Exception as err:
+            # fetched fine but couldn't be parsed or saved; not retried
+            failed.append(e)
+            log_line("ERROR", f"[{label}] could not parse or save: {e}\n"
+                     f"{traceback.format_exc()}")
+            ntfy(
+                ntfy_name,
+                f"Error on request {label}\n  {e}: {err!r}",
                 tags=["warning"],
                 priority="default"
             )
         finally:
             time.sleep(REQUEST_TIME_SLEEP)
+
+    summary = (
+        f"grpt fetched {total - len(failed)} of {total} feeds, "
+        f"{len(retried)} after retries, {len(failed)} failed"
+    )
+    if failed:
+        log_line("WARNING", summary + ":\n  " + "\n  ".join(failed))
+    else:
+        log_line("INFO", summary)
+    if failed or retried:
+        ntfy(
+            ntfy_name,
+            summary,
+            tags=["warning"] if failed else [""],
+            priority="default" if failed else "low"
+        )
+
     try:
         write_to_sqlite(jsonl_path, db_path)
     except Exception:
