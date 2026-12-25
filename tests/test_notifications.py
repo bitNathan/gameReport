@@ -7,6 +7,7 @@ import pytest
 import requests
 from dotenv import load_dotenv
 
+from grpt import __main__ as grpt_main
 from grpt import ntfy as ntfy_module
 from grpt.ntfy import ntfy
 
@@ -35,6 +36,38 @@ def test_ntfy_posts_message(monkeypatch):
     assert url == "https://ntfy.sh/some-topic"
     # subset check, so extra kwargs (e.g. priority / tags headers) are allowed
     assert {"data": "hello", "timeout": 10}.items() <= kwargs.items()
+
+
+@pytest.mark.parametrize("flag, name, sends", [
+    ("", "some-topic", False),  # off by default
+    ("NTFY=false", "some-topic", False),
+    ("NTFY=true", "some-topic", True),
+    ("NTFY=true", None, False),
+])
+def test_run_only_notifies_when_opted_in(
+        flag, name, sends, tmp_path, monkeypatch, capsys):
+    calls = []
+
+    def fake_post(url, **kwargs):
+        calls.append(url)
+        return FakeResponse()
+
+    (tmp_path / "config.toml").write_text(f'OUTPUT_DIR="{tmp_path}"\n{flag}')
+    monkeypatch.setenv("GAME_REPORT_CONFIG", str(tmp_path / "config.toml"))
+    monkeypatch.setattr(grpt_main, "load_dotenv", lambda: None)
+    monkeypatch.delenv("NTFY_NAME", raising=False)
+    if name:
+        monkeypatch.setenv("NTFY_NAME", name)
+    monkeypatch.setattr(grpt_main, "ENDPOINTS", [])
+    monkeypatch.setattr(grpt_main, "write_to_sqlite", lambda *a: None)
+    monkeypatch.setattr(ntfy_module.requests, "post", fake_post)
+
+    grpt_main.main()
+
+    assert set(calls) == ({f"https://ntfy.sh/{name}"} if sends else set())
+    out = capsys.readouterr().out
+    assert "grpt started at" in out  # logged either way
+    assert ("NTFY_NAME is not set" in out) == (name is None)
 
 
 @pytest.fixture

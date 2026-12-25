@@ -13,8 +13,8 @@ Collects itch.io game feeds for market and niche reporting.
 - `grpt/sql/`: one `.sql` file per dashboard query
 - `grpt/templates/`: Jinja2 page template for the dashboard
 - `grpt/ntfy.py`: sends run status and errors to an ntfy.sh topic
-- `config.toml`: defines config and output folder (`OUTPUT_DIR`)
-- `.env` (gitignored): `NTFY_NAME`, the ntfy.sh topic; required to run, keep it out of commits
+- `config.toml`: output folder (`OUTPUT_DIR`) and ntfy notifications (`NTFY`, off by default)
+- `.env` (gitignored): `NTFY_NAME`, the ntfy.sh topic; only needed with `NTFY=true`, keep it out of commits
 - `scripts/schedule.py`: installs the local cron job, settings in `scripts/cron.toml`
 - `scripts/read_db.py`: prints a SQLite file read-only, default `tests/fixtures/parsed_xml.db`
 - `scripts/backfill_feeds.py`: fills feed columns for complete runs saved before they existed; needs the original `ENDPOINTS`

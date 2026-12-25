@@ -17,12 +17,12 @@ python -m grpt
 python -m grpt.create_dashboard
 ```
 
-Setup ntfy feed
+Optional: get notifications. Set `NTFY=true` in `config.toml`, then set your ntfy topic
 ```bash
 echo 'NTFY_NAME=your-private-topic' > .env
 ```
 
-Each run sends notifications through [ntfy](https://ntfy.sh) to the topic `NTFY_NAME` from `.env`. Subscribe in the ntfy app to get them. Anyone who knows the topic name can read it, so pick a password-like name.
+Runs always log to the console. With `NTFY=true`, each run also sends notifications through [ntfy](https://ntfy.sh) to the topic `NTFY_NAME` from `.env`. Subscribe in the ntfy app to get them. Anyone who knows the topic name can read it, so pick a password-like name.
 
 Raw output is appended to `data/data.jsonl` and imported into `data/data.db` (configured in `config.toml`), one line per feed holding a list of `GameRecord` objects. Set `GAME_REPORT_CONFIG` to use another config setup.
 
