@@ -138,7 +138,7 @@ Markan advertises free, no-account MCP and GraphQL access to about 200k Steam ga
 
 Itch officially supports appending `.xml` to browse URLs to get an RSS feed ([itch update post](https://itch.io/updates/rss-feeds-for-browsing-games)). It also has `feed/new.xml`, `feed/featured.xml`, `feed/sales.xml`, and per-tag feeds ([tag-rss tool](https://itch.io/tools/tag-rss)). Verify the exact URLs before relying on them.
 
-⚠️ Browse feeds probably return only the first page (about 30–36 items). Popularity rank beyond the top page isn't visible without scraping HTML.
+Browse feeds return 36 games per page, and `?page=2` onwards works (checked to page 3 on 2026-12-25). The overall, platform and genre/tag popular lists are fetched three pages deep, a top 108. Games can move between pages during a run, so one may be listed twice.
 ⚠️ Itch has no public sales or download numbers. "Popular" is itch's opaque ranking. That's useful as a relative signal, not as performance.
 🔶 **D3. Live itch feeds or the [itchio-popular-pages-dataset](https://dominosxpizza.itch.io/itchio-popular-pages-dataset)?** It's not either/or. The dataset could **backfill history** (solving cold start, §8) while the feeds give daily freshness. Check its licence, date range, and schema compatibility first (it's already a TODO in the README).
 

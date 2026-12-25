@@ -17,7 +17,7 @@ Collects itch.io game feeds for market and niche reporting.
 - `.env` (gitignored): `NTFY_NAME`, the ntfy.sh topic; required to run, keep it out of commits
 - `scripts/schedule.py`: installs the local cron job, settings in `scripts/cron.toml`
 - `scripts/read_db.py`: prints a SQLite file read-only, default `tests/fixtures/parsed_xml.db`
-- `scripts/backfill_feeds.py`: fills feed columns for complete runs saved before they existed; needs the original `ENDPOINTS`
+- `scripts/backfill_feeds.py`: fills feed columns for complete runs saved before they existed; `RUN_ENDPOINTS` is the list those runs used, don't update it
 - `docs/DESIGN.md`: proposed design and open decisions, not current behavior
 - `tests/` contains all tests
 - `tests/fixtures` fixtures and sample data for tests

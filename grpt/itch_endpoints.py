@@ -2,17 +2,8 @@
 # TODO not sure if storing these as lists is the best way I could structure
 # this, but we will be looping over  them
 
-# ── DAILY: Popular (rank signal) ──
-POPULAR = [
-    "https://itch.io/games.xml",
-    "https://itch.io/games.xml?page=2",
-    "https://itch.io/games.xml?page=3",
-    "https://itch.io/games/platform-android.xml",
-    "https://itch.io/games/platform-android.xml?page=2",
-    "https://itch.io/games/platform-android.xml?page=3",
-    "https://itch.io/games/platform-ios.xml",
-    "https://itch.io/games/platform-ios.xml?page=2",
-    "https://itch.io/games/platform-ios.xml?page=3",
+# Popular lists by genre or tag, each fetched three pages deep below
+POPULAR_GENRES = [
     "https://itch.io/games/genre-action.xml",
     "https://itch.io/games/genre-adventure.xml",
     "https://itch.io/games/genre-platformer.xml",
@@ -30,6 +21,21 @@ POPULAR = [
     "https://itch.io/games/tag-racing.xml",
     "https://itch.io/games/tag-rhythm.xml",
     "https://itch.io/games/tag-survival.xml",
+]
+
+# ── DAILY: Popular (rank signal) ──
+POPULAR = [
+    "https://itch.io/games.xml",
+    "https://itch.io/games.xml?page=2",
+    "https://itch.io/games.xml?page=3",
+    "https://itch.io/games/platform-android.xml",
+    "https://itch.io/games/platform-android.xml?page=2",
+    "https://itch.io/games/platform-android.xml?page=3",
+    "https://itch.io/games/platform-ios.xml",
+    "https://itch.io/games/platform-ios.xml?page=2",
+    "https://itch.io/games/platform-ios.xml?page=3",
+    *(f"{url}{page}" for url in POPULAR_GENRES
+      for page in ("", "?page=2", "?page=3")),
 ]
 
 # ── DAILY: New & Popular (momentum signal) ──

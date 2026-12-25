@@ -36,13 +36,14 @@
     Heatmaps aggregate up to {{ days_shown }} days.
     The rank is itch's popularity order, not direct sales or downloads.
     A game counts in every genre or tag list it appears in.
-    Missed days share are averaged, so some values are decimals.
+    New games are averaged over missed days, so some values are decimals.
+    Earlier days only checked each genre's top 36, so visual novel is undercounted there.
   </p>
 
   <section id="genre-representation-in-overall-top">
     <h2>Genres in the Top 108</h2>
     <p class="note">
-      How many of each genre's top 36 games are also in itch's overall top 108.
+      How many of each genre's top 108 games are also in itch's overall top 108.
     </p>
     <div class="chart">{{ genre_representation_in_overall_top | safe }}</div>
   </section>
@@ -50,7 +51,7 @@
   <section id="new-games-in-overall-top">
     <h2>New in the Top 108</h2>
     <p class="note">
-      How many games in the top 108 are new from each genre.
+      How many games from each genre are new to itch's overall top 108 that day.
     </p>
     <div class="chart">{{ new_games_in_overall_top | safe }}</div>
   </section>
@@ -58,7 +59,7 @@
   <section id="new-games-in-genre">
     <h2>New in Each Genre's Top 36</h2>
     <p class="note">
-      How many games in each genre's top 36 are new that day.
+      How many games are new to each genre's own top 36 that day.
     </p>
     <div class="chart">{{ new_games_in_genre | safe }}</div>
   </section>
