@@ -14,6 +14,7 @@ Generate a report on indie game trends, market state, and niches.
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python -m grpt
+python -m grpt.create_dashboard
 ```
 
 Setup ntfy feed
@@ -21,9 +22,9 @@ Setup ntfy feed
 echo 'NTFY_NAME=your-private-topic' > .env
 ```
 
-Each run sends start, error and summary notifications to the [ntfy.sh](https://ntfy.sh) topic `NTFY_NAME` from `.env`; subscribe to it in the ntfy app to get them. Anyone who knows the topic name can read it, so pick a hard-to-guess name. `.env` is gitignored.
+Each run sends notifications through [ntfy](https://ntfy.sh) to the topic `NTFY_NAME` from `.env`. Subscribe in the ntfy app to get them. Anyone who knows the topic name can read it, so pick a password-like name.
 
-Output is appended to `data/data.jsonl` and imported into `data/data.db` (folder set by `OUTPUT_DIR` in `config.toml`), one line per feed holding a list of `GameRecord`. Set `GAME_REPORT_CONFIG` to use another config file.
+Raw output is appended to `data/data.jsonl` and imported into `data/data.db` (configured in `config.toml`), one line per feed holding a list of `GameRecord` objects. Set `GAME_REPORT_CONFIG` to use another config setup.
 
 ## Dashboard
 
