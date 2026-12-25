@@ -1,10 +1,9 @@
 """
-GET a feed, retrying rate limits and passing failures, and log each attempt
+GET a feed, retrying rate limits and passing failures
 """
 
 import random
 import time
-from datetime import datetime
 from email.utils import parsedate_to_datetime
 from typing import Optional
 
@@ -15,7 +14,7 @@ BACKOFF_BASE = 2  # seconds, doubled after each failed attempt
 BACKOFF_MAX = 60  # cap on any single wait, Retry-After included
 TIMEOUT = 10
 
-# worth trying again: rate limited, or the server had a passing problem
+# statuses worth trying again
 RETRY_STATUSES = {429, 500, 502, 503, 504}
 
 
@@ -32,7 +31,6 @@ class FetchError(Exception):
 def fetch(
     url: str,
     session: Optional[requests.Session] = None,
-    label: str = "",
     max_attempts: int = MAX_ATTEMPTS,
     sleep=time.sleep,
 ) -> tuple[requests.Response, int]:
@@ -40,10 +38,9 @@ def fetch(
 
     Returns (response, attempts used). Raises FetchError when a request
     fails for good: other 4xx answers right away, the rest once attempts
-    run out. label (such as "3/68") prefixes each log line.
+    run out.
     """
     get = session.get if session else requests.get
-    prefix = f"[{label}] " if label else ""
     for attempt in range(1, max_attempts + 1):
         retry_after = None
         try:
@@ -52,33 +49,16 @@ def fetch(
             reason = type(err).__name__
         else:
             if r.ok:
-                if attempt > 1:
-                    log_line("INFO",
-                             f"{prefix}ok after {attempt} attempts: {url}")
                 return r, attempt
             reason = f"HTTP {r.status_code}"
             if r.status_code not in RETRY_STATUSES:
-                log_line("ERROR",
-                         f"{prefix}failed, not retrying ({reason}): {url}")
                 raise FetchError(url, attempt, reason)
             retry_after = _retry_after(r.headers.get("Retry-After"))
 
         if attempt == max_attempts:
-            log_line("ERROR", f"{prefix}gave up after {attempt} attempts "
-                     f"(last: {reason}): {url}")
             raise FetchError(url, attempt, reason)
 
-        wait = _backoff(attempt, retry_after)
-        hint = f", Retry-After {retry_after:.0f}s" if retry_after else ""
-        log_line("WARNING",
-                 f"{prefix}attempt {attempt}/{max_attempts} failed "
-                 f"({reason}{hint}), retrying in {wait:.1f}s: {url}")
-        sleep(wait)
-
-
-def log_line(level: str, message: str):
-    """Prints one timestamped line; cron appends stdout to its log file"""
-    print(f"{datetime.now():%Y-%m-%d %H:%M:%S} {level} {message}", flush=True)
+        sleep(_backoff(attempt, retry_after))
 
 
 def _backoff(attempt: int, retry_after: Optional[float]) -> float:
