@@ -8,6 +8,7 @@ from datetime import datetime
 import requests
 from dotenv import load_dotenv
 
+from .feed import feed_fields
 from .fetch import FetchError, fetch
 from .itch_endpoints import ENDPOINTS
 from .parse_xml import parse_xml_to_gameRecord
@@ -40,6 +41,7 @@ def main():
 
     ntfy(ntfy_name, f"grpt started at {datetime.now().isoformat()}")
     session = requests.Session()
+    run_id = datetime.now().isoformat()
     total = len(ENDPOINTS)
     retried, failed = [], []
     for i, e in enumerate(ENDPOINTS, start=1):
@@ -49,15 +51,15 @@ def main():
             if attempts > 1:
                 retried.append(e)
 
+            records = parse_xml_to_gameRecord(
+                r.content, datetime.now().isoformat()
+            )
+            for record in records:
+                record.update(feed_fields(e, record["rank"], run_id))
+
             with open(jsonl_path, "a", encoding="utf-8") as file:
                 # TODO dedup content? here or in parser?
-                file.write(json.dumps(
-                    parse_xml_to_gameRecord(
-                        r.content, datetime.now().isoformat()
-                    ),
-                    ensure_ascii=False
-                    ) + "\n"
-                )
+                file.write(json.dumps(records, ensure_ascii=False) + "\n")
 
         except FetchError as err:
             failed.append(e)

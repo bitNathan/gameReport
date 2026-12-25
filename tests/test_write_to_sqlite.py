@@ -11,13 +11,17 @@ SOURCE_RECORDS = FIXTURES / "parsed_xml.jsonl"
 GOLDEN_DB = FIXTURES / "parsed_xml.db"
 
 
+# GOLDEN_DB predates these, and SOURCE_RECORDS has no value for them
+FEED_COLUMNS = dict.fromkeys(("feed", "page", "overall_rank", "run_id"))
+
+
 def _read_rows(db_path):
     con = sqlite3.connect(Path(db_path).resolve().as_uri() + "?mode=ro",
                           uri=True)
     con.row_factory = sqlite3.Row
     rows = con.execute("SELECT * FROM game_records"
                        " ORDER BY timestamp_retrieved, rank")
-    records = [dict(row) for row in rows]
+    records = [{**FEED_COLUMNS, **dict(row)} for row in rows]
     con.close()
     return records
 

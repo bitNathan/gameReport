@@ -7,12 +7,14 @@ Collects itch.io game feeds for market and niche reporting.
 - `grpt/itch_endpoints.py`: URL lists; `ENDPOINTS` is what runs
 - `grpt/parse_xml.py`: XML to a list of `GameRecord`
 - `grpt/GameRecord.py`: `GameRecord` type, one per game in a feed
-- `grpt/write_to_sqlite.py`: JSONL to the `game_records` table, skipping rows already stored
+- `grpt/feed.py`: feed URL to `feed`, `page` and `overall_rank`; only compare ranks within one `feed`
+- `grpt/write_to_sqlite.py`: JSONL to the `game_records` table, skipping rows already stored (only fills their empty feed columns)
 - `grpt/ntfy.py`: sends run status and errors to an ntfy.sh topic
 - `config.toml`: defines config and output folder (`OUTPUT_DIR`)
 - `.env` (gitignored): `NTFY_NAME`, the ntfy.sh topic; required to run, keep it out of commits
 - `scripts/schedule.py`: installs the local cron job, settings in `scripts/cron.toml`
 - `scripts/read_db.py`: prints a SQLite file read-only, default `tests/fixtures/parsed_xml.db`
+- `scripts/backfill_feeds.py`: fills feed columns for complete runs saved before they existed; needs the original `ENDPOINTS`
 - `docs/DESIGN.md`: proposed design and open decisions, not current behavior
 - `tests/` contains all tests
 - `tests/fixtures` fixtures and sample data for tests
