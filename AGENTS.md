@@ -9,6 +9,9 @@ Collects itch.io game feeds for market and niche reporting.
 - `grpt/GameRecord.py`: `GameRecord` type, one per game in a feed
 - `grpt/feed.py`: feed URL to `feed`, `page` and `overall_rank`; only compare ranks within one `feed`
 - `grpt/write_to_sqlite.py`: JSONL to the `game_records` table, skipping rows already stored (only fills their empty feed columns)
+- `grpt/create_dashboard.py`: read-only queries on `data.db` to a static Plotly page, `dashboard.html` in `OUTPUT_DIR`
+- `grpt/sql/`: one `.sql` file per dashboard query
+- `grpt/templates/`: Jinja2 page template for the dashboard
 - `grpt/ntfy.py`: sends run status and errors to an ntfy.sh topic
 - `config.toml`: defines config and output folder (`OUTPUT_DIR`)
 - `.env` (gitignored): `NTFY_NAME`, the ntfy.sh topic; required to run, keep it out of commits
@@ -21,6 +24,7 @@ Collects itch.io game feeds for market and niche reporting.
 
 ## Commands
 - Run: `python -m grpt` (from the repo root; makes live requests and appends data)
+- Dashboard: `python -m grpt.create_dashboard` (from the repo root; needs an existing `data/data.db`)
 - Lint: `flake8`
 - Test: `pytest` (skips `e2e` tests)
 - E2E tests: `pytest -m e2e` (live requests, sends an ntfy notification; needs `NTFY_NAME` in `.env`)

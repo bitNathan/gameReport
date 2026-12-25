@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itch Genre Dashboard</title>
+<script>{{ plotlyjs | safe }}</script>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    color: #191919;
+    background: #fff;
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 1rem;
+    line-height: 1.4;
+  }
+  h1 { font-size: clamp(1.5rem, 5vw, 2rem); margin: 0; }
+  h2 { font-size: 1.2rem; margin: 0; }
+  section { margin-top: 1.5rem; }
+  .date-range { color: #666; margin: 0.25rem 0 0; }
+  .note {
+    background: #ededed;
+    margin: 0.5rem 0;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.3rem;
+  }
+  /* follows the screen height, within what keeps the rows readable */
+  .chart { height: clamp(26rem, 60svh, 34rem); }
+</style>
+</head>
+<body>
+  <h1>Itch Genre Dashboard</h1>
+  <p class="date-range">Data from {{ first_day }} – {{ last_day }}</p>
+  <p class="note">
+    Each column is a day, latest on the right, for up to {{ days_shown }} days.
+    Rank is itch's popularity order, not sales or downloads.
+    A game counts in every genre or tag list it appears in.
+  </p>
+
+  <section id="genre-representation-in-overall-top">
+    <h2>Genres in the Top 108</h2>
+    <p class="note">
+      How many of each genre's top 36 games are also in itch's overall top 108.
+      36 is the maximum, so large genres are undercounted.
+    </p>
+    <div class="chart">{{ genre_representation_in_overall_top | safe }}</div>
+  </section>
+
+  <section id="new-games-in-overall-top">
+    <h2>New in the Top 108</h2>
+    <p class="note">
+      Games that weren't in the overall top 108 the day before.
+      Higher means the genre is breaking through.
+      Missed days share an average, so some values are decimals.
+    </p>
+    <div class="chart">{{ new_games_in_overall_top | safe }}</div>
+  </section>
+
+  <section id="new-games-in-genre">
+    <h2>New in Each Genre's Top 36</h2>
+    <p class="note">
+      Games that weren't in the genre's top 36 the day before.
+      Higher means more turnover.
+    </p>
+    <div class="chart">{{ new_games_in_genre | safe }}</div>
+  </section>
+</body>
+</html>
