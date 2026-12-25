@@ -1,5 +1,6 @@
 .venv/
 .env
+config.local.toml
 .coverage
 
 __pycache__

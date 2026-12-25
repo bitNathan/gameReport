@@ -17,14 +17,26 @@ python -m grpt
 python -m grpt.create_dashboard
 ```
 
-Optional: get notifications. Set `NTFY=true` in `config.toml`, then set your ntfy topic
-```bash
-echo 'NTFY_NAME=your-private-topic' > .env
-```
+### Notifications (optional)
 
-Runs always log to the console. With `NTFY=true`, each run also sends notifications through [ntfy](https://ntfy.sh) to the topic `NTFY_NAME` from `.env`. Subscribe in the ntfy app to get them. Anyone who knows the topic name can read it, so pick a password-like name.
+Runs always log to the console. They can also send notifications through [ntfy](https://ntfy.sh), which is off by default. To turn it on without changing the repo's defaults:
 
-Raw output is appended to `data/data.jsonl` and imported into `data/data.db` (configured in `config.toml`), one line per feed holding a list of `GameRecord` objects. Set `GAME_REPORT_CONFIG` to use another config setup.
+1. Create `config.local.toml` (gitignored) in the repo root. It replaces `config.toml`, so include every setting:
+   ```toml
+   OUTPUT_DIR="data"
+   NTFY=true
+   ```
+2. Point to it and set your topic in `.env`, which cron runs read too:
+   ```
+   NTFY_NAME=your-private-topic
+   GAME_REPORT_CONFIG=config.local.toml
+   ```
+
+Subscribe to the topic in the ntfy app. Anyone who knows the topic name can read it, so pick a password-like name.
+
+### Output
+
+Raw output is appended to `data/data.jsonl` and imported into `data/data.db` (configured in `config.toml`), one line per feed holding a list of `GameRecord` objects. Set `GAME_REPORT_CONFIG` in `.env` to use another config file.
 
 ## Dashboard
 
