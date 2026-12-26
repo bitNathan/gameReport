@@ -1,36 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Itch Genre Dashboard</title>
-<script>{{ plotlyjs | safe }}</script>
-<style>
-  body {
-    font-family: system-ui, sans-serif;
-    color: #191919;
-    background: #fff;
-    max-width: 70rem;
-    margin: 0 auto;
-    padding: 1rem;
-    line-height: 1.4;
-  }
-  h1 { font-size: clamp(1.5rem, 5vw, 2rem); margin: 0; }
-  h2 { font-size: 1.2rem; margin: 0; }
-  section { margin-top: 1.5rem; }
-  .date-range { color: #666; margin: 0.25rem 0 0; }
-  .note {
-    background: #ededed;
-    margin: 0.5rem 0;
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.3rem;
-  }
-  /* follows the screen height, within what keeps the rows readable */
-  .chart { height: clamp(26rem, 60svh, 34rem); }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Itch Genre Dashboard</title>
+  
+  <!-- Loading dashboard and stylesheet -->
+  <script>{{ plotlyjs | safe }}</script>
+  <style>{% include "dashboard.css" %}</style>
+  
+  <script>
+    // Setting theme
+    const saved = localStorage.getItem("theme");
+    if (saved) document.documentElement.dataset.theme = saved;
+    
+    // Changing theme
+    function setTheme() {
+      const root = document.documentElement;
+      const current = root.dataset.theme ||
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      theme = current === "dark" ? "light" : "dark";
+      root.dataset.theme = theme;
+      localStorage.setItem("theme", theme);
+    }
+  </script>
 </head>
 <body>
-  <h1>Itch Genre Dashboard</h1>
+  <header>
+    <h1>Itch Genre Dashboard</h1>
+    <button type="button" class="theme-toggle" onclick="setTheme()"
+            aria-label="Toggle light and dark mode" title="Toggle light and dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="moon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+        <g class="sun">
+          <circle cx="12" cy="12" r="4.5"/>
+          <path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M4.6 19.4l1.4-1.4M18 6l1.4-1.4"/>
+        </g>
+      </svg>
+    </button>
+  </header>
+  <hr>
+  
+  <main>
   <p class="date-range">Data from {{ first_day }} – {{ last_day }}</p>
   <p class="note">
     Heatmaps aggregate up to {{ days_shown }} days.
@@ -40,7 +51,7 @@
     Earlier runs only checked the first page, so early runs are undercounted.
     Now the top 108 overall and genre games are counted. Each itch page has 36 entries, so 36 is the "top page" for each category, and 108 is the top 3 pages
   </p>
-
+  
   <section id="genre-representation-in-overall-top">
     <h2>Genres in the Overall Top 108</h2>
     <p class="note">
@@ -64,5 +75,15 @@
     </p>
     <div class="chart">{{ new_games_in_genre | safe }}</div>
   </section>
+  </main>
+
+  <hr>
+  <footer>
+    <p>Data source: <a href="https://itch.io/games">itch.io</a> public game feeds.
+      Not affiliated with or endorsed by itch.io.</p>
+    <p>Charts made with <a href="https://plotly.com/python/">Plotly</a></p>
+    <p><a href="https://github.com/bitNathan/gameReport">Source code on GitHub</a>
+      (<a href="https://github.com/bitNathan/gameReport/blob/main/LICENSE.md">MIT License</a>)</p>
+  </footer>
 </body>
 </html>

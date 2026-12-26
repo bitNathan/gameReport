@@ -257,6 +257,19 @@ def test_heatmap_is_only_cells_and_genres():
     assert layout.xaxis.fixedrange and layout.yaxis.fixedrange
 
 
+def test_heatmap_background_is_the_page_theme():
+    df = pd.DataFrame([("2026-12-20", "games/genre-rpg", 9)],
+                      columns=["day", "feed", "games"])
+
+    layout = heatmap(df, "games", feed_order(df, "games")).layout
+
+    # a solid color would stay light in dark mode
+    assert layout.paper_bgcolor == layout.plot_bgcolor == "rgba(0,0,0,0)"
+    # white lines would show between the cells in dark mode
+    assert layout.xaxis.showgrid is False
+    assert layout.yaxis.showgrid is False
+
+
 def test_build_page_shows_only_the_last_days(db, monkeypatch):
     monkeypatch.setattr(create_dashboard, "DAYS_SHOWN", 1)
     columns = []
