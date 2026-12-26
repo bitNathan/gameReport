@@ -1,0 +1,21 @@
+body {
+    font-family: system-ui, sans-serif;
+    color: #191919;
+    background: #fff;
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 1rem;
+    line-height: 1.4;
+}
+h1 { font-size: clamp(1.5rem, 5vw, 2rem); margin: 0; }
+h2 { font-size: 1.2rem; margin: 0; }
+section { margin-top: 1.5rem; }
+.date-range { color: #666; margin: 0.25rem 0 0; }
+.note {
+    background: #ededed;
+    margin: 0.5rem 0;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.3rem;
+}
+/* follows the screen height, within what keeps the rows readable */
+.chart { height: clamp(26rem, 60svh, 34rem); }
