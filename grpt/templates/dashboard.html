@@ -38,11 +38,11 @@
     A game counts in every genre or tag list it appears in.
     New games are averaged over missed days, so some values are decimals.
     Earlier runs only checked the first page, so early runs are undercounted.
-    Now the top 108 overall and genre games are counted.
+    Now the top 108 overall and genre games are counted. Each itch page has 36 entries, so 36 is the "top page" for each category, and 108 is the top 3 pages
   </p>
 
   <section id="genre-representation-in-overall-top">
-    <h2>Genres in the Top 108</h2>
+    <h2>Genres in the Overall Top 108</h2>
     <p class="note">
       How many of each genre's top games are also in itch's overall top.
     </p>
@@ -60,7 +60,7 @@
   <section id="new-games-in-genre">
     <h2>New in Each Genre's Top 36</h2>
     <p class="note">
-      How many games are new to each genre's own top pages that day.
+      How many games are new to each genre's own top 36 that day.
     </p>
     <div class="chart">{{ new_games_in_genre | safe }}</div>
   </section>
