@@ -1,21 +1,78 @@
+
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#ffffff, #121212);
+  --text: light-dark(#1a1a1a, #e8e8e8);
+  --accent: light-dark(#0055cc, #7ab0ff);
+}
+/* set by the theme button; without it the system theme applies */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
 body {
     font-family: system-ui, sans-serif;
-    color: #191919;
-    background: #fff;
-    max-width: 70rem;
-    margin: 0 auto;
-    padding: 1rem;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
     line-height: 1.4;
 }
+main, footer {
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 0 1rem 1rem;
+}
+/* full width, so the button is in the screen's corner;
+   the left padding lines the title up with main */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1rem 0 max(1rem, calc((100% - 70rem) / 2));
+}
+.theme-toggle {
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.6rem;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+}
+.theme-toggle:hover { background: light-dark(#ededed, #2a2a2a); }
+.theme-toggle svg {
+    display: block;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+/* shows the theme a click switches to: moon in light mode, sun in dark */
+.moon { stroke: light-dark(var(--text), transparent); }
+.sun { stroke: light-dark(transparent, var(--text)); }
 h1 { font-size: clamp(1.5rem, 5vw, 2rem); margin: 0; }
 h2 { font-size: 1.2rem; margin: 0; }
 section { margin-top: 1.5rem; }
-.date-range { color: #666; margin: 0.25rem 0 0; }
+.date-range { color: var(--text); margin: 0.25rem 0 0; }
 .note {
-    background: #ededed;
+    background: light-dark(#ededed, #2a2a2a);
     margin: 0.5rem 0;
     padding: 0.5rem 0.75rem;
     border-radius: 0.3rem;
 }
 /* follows the screen height, within what keeps the rows readable */
 .chart { height: clamp(26rem, 60svh, 34rem); }
+/* genre names; !important because Plotly sets the color inline */
+.chart .ytick text { fill: var(--text) !important; }
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    font-size: 0.9rem;
+}
+footer p { margin: 0; }
+footer a { color: var(--accent); }

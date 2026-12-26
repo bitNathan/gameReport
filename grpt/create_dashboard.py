@@ -26,8 +26,7 @@ DAYS_SHOWN = 14  # more columns than this are too narrow to read on a phone
 CONFIG = {"responsive": True, "displayModeBar": False,
           "showSendToCloud": False}
 
-INK = "#191919"
-SEQUENTIAL = ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"]
+COLOR_SCALE = ["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"]
 
 
 def query(db_path, name, params=None, **kwargs) -> pd.DataFrame:
@@ -71,22 +70,22 @@ def heatmap(df: pd.DataFrame, value: str, order: pd.Index) -> go.Figure:
         grid,
         text_auto=".1~f",
         aspect="auto",
-        color_continuous_scale=SEQUENTIAL,
+        color_continuous_scale=COLOR_SCALE,
     )
     fig.update_traces(
         xgap=2, ygap=2, hovertemplate="%{y}: %{z:.1~f}<extra></extra>")
     fig.update_xaxes(
         type="category", title=None, showticklabels=False, ticks="",
-        fixedrange=True)
-    # fixedrange: no zoom, so dragging on a phone scrolls the page
-    # automargin: only as much room as the genre names need
-    fig.update_yaxes(title=None, fixedrange=True, automargin=True)
+        fixedrange=True, showgrid=False, zeroline=False)
+    fig.update_yaxes(
+        title=None, ticks="", fixedrange=True, automargin=True,
+        showgrid=False, zeroline=False)
     return fig.update_layout(
-        coloraxis_showscale=False,  # every cell shows its number
+        coloraxis_showscale=False,
         margin={"l": 0, "r": 0, "t": 0, "b": 0},
-        font={"family": "system-ui, sans-serif", "color": INK},
-        plot_bgcolor="white",
-        paper_bgcolor="white",
+        font={"family": "system-ui, sans-serif"},
+        plot_bgcolor="rgba(0,0,0,0)",
+        paper_bgcolor="rgba(0,0,0,0)",
     )
 
 
