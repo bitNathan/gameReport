@@ -34,10 +34,9 @@ def main():
     db_path = os.path.join(config["OUTPUT_DIR"], "data.db")
     os.makedirs(config["OUTPUT_DIR"], exist_ok=True)
 
-    # TODO make ntfy optional / fail this gracefully
-    ntfy_name = os.getenv("NTFY_NAME")
-    if not ntfy_name:
-        raise RuntimeError("NTFY_NAME is not set; add it to .env")
+    ntfy_name = os.getenv("NTFY_NAME") if config.get("NTFY") else None
+    if config.get("NTFY") and not ntfy_name:
+        print("NTFY is on but NTFY_NAME is not set; add it to .env")
 
     ntfy(ntfy_name, f"grpt started at {datetime.now().isoformat()}")
     session = requests.Session()
