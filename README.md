@@ -44,7 +44,7 @@ Raw output is appended to `data/data.jsonl` and imported into `data/data.db` (co
 python -m grpt.create_dashboard
 ```
 
-Reads `data/data.db` and writes `data/dashboard.html`, a single page that works offline. For each genre it shows, over the last 14 days, how many of its top 36 games are in itch.io's overall top 108, how many new games enter the overall top 108 per day, and how many enter the genre's own top 36.
+Reads `data/data.db` and writes `data/dashboard.html`, a single page that works offline. For each genre it shows, over the last 14 days, how many of its games are in itch.io's overall top 108, how many new games enter the overall top 108 per day, and how many enter the genre's own top 36. Runs fetch the top 108 of each genre; early ones only fetched the top 36.
 
 ## Schedule locally (Linux / WSL)
 

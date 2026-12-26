@@ -8,7 +8,7 @@ from grpt import __main__ as grpt_main
 from grpt.feed import feed_fields
 from grpt.itch_endpoints import ENDPOINTS
 from grpt.write_to_sqlite import write_to_sqlite
-from scripts.backfill_feeds import complete_run_feeds
+from scripts.backfill_feeds import RUN_ENDPOINTS, complete_run_feeds
 
 FIXTURES = Path(__file__).parent / "fixtures"
 SOURCE = FIXTURES / "parsed_xml.jsonl"
@@ -40,6 +40,19 @@ def _run(day, count, suffix=""):
 def test_feed_fields(url, rank, expected):
     fields = feed_fields(url, rank, "run")
     assert tuple(fields[c] for c in NEW_COLUMNS) == (*expected, "run")
+
+
+def test_popular_lists_are_fetched_three_pages_deep():
+    pages = {}
+    for url in ENDPOINTS:
+        fields = feed_fields(url, 1, "run")
+        pages.setdefault(fields["feed"], []).append(fields["page"])
+
+    popular = {feed: fetched for feed, fetched in pages.items()
+               if feed == "games"
+               or feed.startswith(("games/genre-", "games/tag-"))}
+    assert len(popular) == 18
+    assert all(fetched == [1, 2, 3] for fetched in popular.values())
 
 
 def test_known_feeds_fill_only_new_columns_of_existing_rows(tmp_path):
@@ -75,7 +88,7 @@ def test_known_feeds_fill_only_new_columns_of_existing_rows(tmp_path):
 
 
 def test_complete_run_feeds_skips_partial_runs(tmp_path):
-    full = len(ENDPOINTS)
+    full = len(RUN_ENDPOINTS)
     lines = [
         {"timestamp": 1, "url": "https://itch.io/games.xml", "data": {}},
         [{"timestamp_retrieved": None}],
@@ -91,9 +104,9 @@ def test_complete_run_feeds_skips_partial_runs(tmp_path):
 
     assert len(feeds) == 2 * full
     assert feeds["2026-12-14T04:00:01+00:00"] == (
-        ENDPOINTS[1], "2026-12-14T04:00:00+00:00")
+        RUN_ENDPOINTS[1], "2026-12-14T04:00:00+00:00")
     assert feeds["2026-12-16T04:00:02"] == (
-        ENDPOINTS[2], "2026-12-16T04:00:00")
+        RUN_ENDPOINTS[2], "2026-12-16T04:00:00")
 
 
 def test_run_stores_feed_columns(tmp_path, monkeypatch):

@@ -16,6 +16,7 @@ from grpt.write_to_sqlite import write_to_sqlite
 
 POPULAR = [f"games.xml?page={page}" for page in (1, 2, 3)]
 PUZZLE = "games/genre-puzzle.xml"
+PUZZLE_2, PUZZLE_3 = f"{PUZZLE}?page=2", f"{PUZZLE}?page=3"
 RACING = "games/tag-racing.xml"
 
 
@@ -105,6 +106,58 @@ def test_new_games_in_overall_top(tmp_path):
     assert _rows(query(db, "new_games_in_overall_top")) == [
         ("2026-12-22", "games/genre-puzzle", 2, 2),
         ("2026-12-22", "games/tag-racing", 0, 2),
+    ]
+
+
+def test_deeper_genre_pages_count_towards_overall_top(tmp_path):
+    first = dict(zip(POPULAR, ([1, 2], [3], [4])))
+    second = dict(zip(POPULAR, ([1, 5], [6], [7])))
+    db = _build_db(tmp_path, {
+        "2026-12-20T04:50:00": {**first, PUZZLE: [1, 9]},
+        # 6 moved down a page between two requests, so it's listed twice
+        "2026-12-21T04:50:00": {
+            **second, PUZZLE: [1, 6], PUZZLE_2: [6, 5], PUZZLE_3: [7, 9]},
+    })
+
+    assert _rows(query(db, "genre_representation_in_overall_top")) == [
+        ("2026-12-20", "games/genre-puzzle", 1),
+        ("2026-12-21", "games/genre-puzzle", 4),
+    ]
+    assert _rows(query(db, "new_games_in_overall_top")) == [
+        ("2026-12-21", "games/genre-puzzle", 3, 1),
+    ]
+
+
+def test_genre_with_a_gap_in_its_pages_is_left_out(tmp_path):
+    popular = dict(zip(POPULAR, ([1, 2], [3], [4])))
+    db = _build_db(tmp_path, {
+        "2026-12-20T04:50:00": {**popular, PUZZLE: [1], RACING: [2]},
+        # puzzle page 1 failed, so its count would be too low
+        "2026-12-21T04:50:00": {
+            **popular, PUZZLE_2: [2], PUZZLE_3: [3], RACING: [2]},
+    })
+
+    for name in ("genre_representation_in_overall_top",
+                 "new_games_in_overall_top"):
+        df = query(db, name)
+        assert list(df[df["day"] == "2026-12-21"]["feed"]) == [
+            "games/tag-racing"]
+
+
+def test_new_games_in_genre_only_compares_first_pages(tmp_path):
+    db = _build_db(tmp_path, {
+        "2026-12-20T04:50:00": {PUZZLE: [1, 2]},
+        # 3 is new to page 1; 4 to 7 are only on pages not collected before
+        "2026-12-21T04:50:00": {
+            PUZZLE: [1, 3], PUZZLE_2: [4, 5], PUZZLE_3: [6, 7]},
+        # 4 moved up to page 1
+        "2026-12-22T04:50:00": {
+            PUZZLE: [1, 4], PUZZLE_2: [3, 5], PUZZLE_3: [6, 7]},
+    })
+
+    assert _rows(query(db, "new_games_in_genre")) == [
+        ("2026-12-21", "games/genre-puzzle", 1, 1),
+        ("2026-12-22", "games/genre-puzzle", 1, 1),
     ]
 
 
